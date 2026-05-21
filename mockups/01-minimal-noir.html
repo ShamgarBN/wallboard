@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wallboard — Minimal Noir</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/base.css" />
+<style>
+  :root {
+    --bg: #050505;
+    --ink: #f0ece4;
+    --dim: #6a6660;
+    --line: #1a1a1a;
+    --gold: #c9a961;
+    --gold-dim: #8a7444;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-weight: 300; letter-spacing: 0.01em; }
+  .stage { padding: clamp(24px, 4vmin, 60px); flex-direction: column; gap: clamp(20px, 3vmin, 48px); }
+
+  /* HEADER — household + location, tiny */
+  .top { display: flex; justify-content: space-between; align-items: baseline; color: var(--dim); font-size: clamp(11px, 1.3vmin, 18px); letter-spacing: 0.18em; text-transform: uppercase; }
+  .top .accent { color: var(--gold); }
+
+  /* HERO — time, day, weather row */
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 3vmin; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: clamp(16px, 3vmin, 40px); }
+  .time { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(70px, 18vmin, 240px); line-height: 0.9; letter-spacing: -0.04em; }
+  .time span { color: var(--gold); }
+  .day { color: var(--dim); font-size: clamp(14px, 2vmin, 26px); letter-spacing: 0.3em; text-transform: uppercase; margin-top: 1.2vmin; }
+  .now-wx { text-align: right; }
+  .now-wx .temp { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(36px, 7vmin, 96px); line-height: 1; }
+  .now-wx .cond { color: var(--dim); font-size: clamp(11px, 1.4vmin, 18px); letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.6vmin; }
+  .now-wx .icon { color: var(--gold); font-size: clamp(28px, 5vmin, 60px); margin-bottom: 1vmin; }
+
+  /* BODY GRID */
+  .body { flex: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 4vmin, 64px); min-height: 0; }
+  .panel h2 { font-family: 'Inter', sans-serif; font-weight: 400; font-size: clamp(11px, 1.3vmin, 16px); letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin: 0 0 clamp(12px, 2vmin, 28px) 0; }
+
+  /* AGENDA */
+  .agenda li { display: grid; grid-template-columns: clamp(70px, 9vmin, 130px) 1fr; gap: clamp(12px, 2vmin, 32px); padding: clamp(10px, 1.6vmin, 22px) 0; border-bottom: 1px solid var(--line); list-style: none; }
+  .agenda { padding: 0; margin: 0; }
+  .agenda .t { color: var(--dim); font-variant-numeric: tabular-nums; font-size: clamp(12px, 1.7vmin, 22px); letter-spacing: 0.06em; }
+  .agenda .title { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(18px, 2.5vmin, 32px); line-height: 1.15; }
+  .agenda .who { color: var(--dim); font-size: clamp(11px, 1.4vmin, 18px); margin-top: 0.4vmin; }
+  .agenda li:first-child { border-top: 1px solid var(--line); }
+  .agenda li.now .title { color: var(--gold); }
+  .agenda li.now .t::before { content: ''; display: inline-block; width: 0.4em; height: 0.4em; background: var(--gold); border-radius: 50%; margin-right: 0.6em; vertical-align: middle; }
+
+  /* RIGHT COLUMN — quote + forecast + tiny widgets */
+  .right { display: flex; flex-direction: column; gap: clamp(20px, 3vmin, 40px); min-height: 0; }
+  .quote { border-left: 1px solid var(--gold-dim); padding-left: clamp(16px, 2.5vmin, 32px); }
+  .quote p { font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; font-size: clamp(18px, 2.3vmin, 30px); line-height: 1.35; margin: 0 0 1vmin 0; }
+  .quote cite { color: var(--dim); font-style: normal; font-size: clamp(11px, 1.3vmin, 16px); letter-spacing: 0.18em; text-transform: uppercase; }
+
+  .forecast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1vmin; padding-top: clamp(12px, 2vmin, 24px); border-top: 1px solid var(--line); }
+  .forecast .d { text-align: center; }
+  .forecast .d .dn { color: var(--dim); font-size: clamp(9px, 1.1vmin, 13px); letter-spacing: 0.15em; text-transform: uppercase; }
+  .forecast .d .icon { color: var(--ink); font-size: clamp(16px, 2.8vmin, 32px); margin: 0.6vmin auto; opacity: 0.85; }
+  .forecast .d .hi { font-size: clamp(11px, 1.4vmin, 18px); }
+  .forecast .d .lo { color: var(--dim); font-size: clamp(10px, 1.2vmin, 15px); }
+  .forecast .d.today .dn { color: var(--gold); }
+
+  .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vmin, 28px); border-top: 1px solid var(--line); padding-top: clamp(14px, 2vmin, 24px); }
+  .mini h3 { font-size: clamp(9px, 1.1vmin, 13px); letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.6vmin 0; font-weight: 400; }
+  .mini .v { font-family: 'Fraunces', serif; font-size: clamp(15px, 2vmin, 26px); line-height: 1.1; }
+  .mini .s { color: var(--dim); font-size: clamp(11px, 1.3vmin, 17px); margin-top: 0.3vmin; }
+
+  /* FOOTER — news ticker style */
+  .footer { border-top: 1px solid var(--line); padding-top: clamp(12px, 2vmin, 22px); display: flex; align-items: center; gap: clamp(16px, 3vmin, 32px); color: var(--dim); font-size: clamp(11px, 1.5vmin, 19px); overflow: hidden; }
+  .footer .tag { color: var(--gold); letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.85em; flex-shrink: 0; }
+  .footer .marquee { white-space: nowrap; overflow: hidden; flex: 1; }
+  .footer .marquee span + span::before { content: '  ·  '; color: var(--gold-dim); margin: 0 0.4em; }
+
+  /* LANDSCAPE — rearrange to be wider */
+  @media (min-aspect-ratio: 1/1) {
+    .stage { padding: clamp(20px, 3vmin, 48px); }
+    .hero { grid-template-columns: 1fr auto; }
+    .time { font-size: clamp(80px, 16vmin, 200px); }
+    .body { grid-template-columns: 1.5fr 1fr; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <div class="top">
+      <div id="masthead"></div>
+      <div class="accent" id="ann-date"></div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="time" id="time"></div>
+        <div class="day" id="day"></div>
+      </div>
+      <div class="now-wx">
+        <div id="wx-icon" class="icon"></div>
+        <div class="temp" id="wx-temp"></div>
+        <div class="cond" id="wx-cond"></div>
+      </div>
+    </section>
+
+    <section class="body">
+      <div class="panel">
+        <h2>Today</h2>
+        <ul class="agenda" id="agenda"></ul>
+      </div>
+      <div class="right">
+        <div class="panel quote">
+          <p id="quote-text"></p>
+          <cite id="quote-cite"></cite>
+        </div>
+        <div>
+          <h2 class="sr-only">Forecast</h2>
+          <div class="forecast" id="forecast"></div>
+        </div>
+        <div class="mini-row">
+          <div class="mini">
+            <h3>Recycling</h3>
+            <div class="v" id="trash-when"></div>
+            <div class="s" id="trash-note"></div>
+          </div>
+          <div class="mini">
+            <h3>Up Next</h3>
+            <div class="v" id="bday-who"></div>
+            <div class="s" id="bday-when"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="tag">News</span>
+      <div class="marquee" id="news"></div>
+    </footer>
+  </main>
+
+  <script src="shared/sample-data.js"></script>
+  <script src="shared/icons.js"></script>
+  <script>
+    const S = window.SAMPLE;
+
+    document.getElementById('masthead').textContent = S.household + ' · ' + S.location;
+    document.getElementById('ann-date').textContent = S.dayStr + ' · ' + S.dateStr;
+
+    document.getElementById('time').innerHTML = S.timeStr.replace(/(am|pm)/, '<span>$1</span>');
+    document.getElementById('day').textContent = S.dayStr + ' — ' + S.dateStr;
+
+    document.getElementById('wx-icon').innerHTML = window.icon(S.weather.icon).match(/<svg[\s\S]*<\/svg>/)[0];
+    document.getElementById('wx-temp').textContent = S.weather.tempF + '°';
+    document.getElementById('wx-cond').textContent = S.weather.condition + ' · H ' + S.weather.high + ' / L ' + S.weather.low;
+
+    const agendaEl = document.getElementById('agenda');
+    S.agendaToday.forEach((e, i) => {
+      const li = document.createElement('li');
+      if (i === 1) li.classList.add('now'); // mark a "happening now" item for visual interest
+      li.innerHTML = `<div class="t">${e.time}</div><div><div class="title">${e.title}</div><div class="who">${e.who}</div></div>`;
+      agendaEl.appendChild(li);
+    });
+
+    document.getElementById('quote-text').textContent = '\u201C' + S.quoteOfNow.text + '\u201D';
+    document.getElementById('quote-cite').textContent = '— ' + S.quoteOfNow.author;
+
+    const fc = document.getElementById('forecast');
+    S.weather.forecast.forEach((d, i) => {
+      const el = document.createElement('div');
+      el.className = 'd' + (i === 0 ? ' today' : '');
+      el.innerHTML = `<div class="dn">${d.day}</div><div class="icon">${window.icon(d.icon)}</div><div class="hi">${d.hi}°</div><div class="lo">${d.lo}°</div>`;
+      el.querySelector('.icon').innerHTML = window.icon(d.icon).match(/<svg[\s\S]*<\/svg>/)[0];
+      fc.appendChild(el);
+    });
+
+    document.getElementById('trash-when').textContent = S.trash.type;
+    document.getElementById('trash-note').textContent = S.trash.when;
+    const nextB = S.birthdays[0];
+    document.getElementById('bday-who').textContent = nextB.who + '\u2019s birthday';
+    document.getElementById('bday-when').textContent = nextB.date + ' (in ' + nextB.inDays + ' days)';
+
+    const news = document.getElementById('news');
+    S.news.slice(0, 5).forEach(n => {
+      const s = document.createElement('span');
+      s.innerHTML = '<b style="color:#f0ece4">' + n.source + '</b> ' + n.title;
+      news.appendChild(s);
+    });
+  </script>
+</body>
+</html>

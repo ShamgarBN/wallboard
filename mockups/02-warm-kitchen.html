@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wallboard — Warm Kitchen Bulletin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/base.css" />
+<style>
+  :root {
+    --paper: #f3ead4;
+    --paper-2: #ece1c4;
+    --ink: #2b2418;
+    --ink-soft: #5a4d36;
+    --rust: #b3593a;
+    --sage: #6e7d56;
+    --gold: #b08d36;
+    --line: rgba(43,36,24,0.18);
+  }
+  body {
+    background:
+      radial-gradient(1200px 800px at 20% 10%, #f8efd9 0%, transparent 60%),
+      radial-gradient(900px 700px at 90% 90%, #ead9b3 0%, transparent 55%),
+      var(--paper);
+    color: var(--ink); font-family: 'Lora', Georgia, serif;
+  }
+  /* Subtle paper texture using layered noise via SVG data URI */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; opacity: 0.35;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5'/><feColorMatrix type='matrix' values='0 0 0 0 0.17  0 0 0 0 0.14  0 0 0 0 0.08  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+  .stage { padding: clamp(24px, 4vmin, 56px); flex-direction: column; gap: clamp(16px, 2.5vmin, 32px); }
+
+  /* HEADER — handwritten masthead */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 1.5vmin; }
+  .masthead .name { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(40px, 6.5vmin, 92px); color: var(--ink); line-height: 1; letter-spacing: -0.01em; }
+  .masthead .dateline { font-family: 'Lora', serif; font-style: italic; font-size: clamp(13px, 1.7vmin, 22px); color: var(--ink-soft); }
+
+  /* TODAY card — date + weather row */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vmin, 32px); }
+  .card { background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.25)); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.6vmin, 32px); box-shadow: 0 6px 20px rgba(43,36,24,0.05), inset 0 0 0 1px rgba(255,255,255,0.4); position: relative; }
+  .card::after { /* taped corners */
+    content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    width: 60px; height: 18px; background: rgba(255, 246, 215, 0.85); border: 1px solid rgba(43,36,24,0.08); border-radius: 2px;
+  }
+  .card h3 { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(22px, 3vmin, 36px); margin: 0 0 1vmin 0; color: var(--rust); letter-spacing: 0.5px; }
+
+  .today .big { font-family: 'Lora', serif; font-weight: 500; font-size: clamp(38px, 7vmin, 96px); line-height: 0.95; }
+  .today .sub { font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(20px, 3vmin, 40px); color: var(--ink-soft); margin-top: 0.6vmin; }
+
+  .wx { display: grid; grid-template-columns: auto 1fr; gap: 2vmin; align-items: center; }
+  .wx .icon { color: var(--gold); font-size: clamp(52px, 9vmin, 120px); }
+  .wx .t { font-family: 'Lora', serif; font-size: clamp(36px, 6.5vmin, 84px); line-height: 1; }
+  .wx .c { font-family: 'Caveat', cursive; font-weight: 600; color: var(--ink-soft); font-size: clamp(18px, 2.6vmin, 32px); margin-top: 0.4vmin; }
+  .wx .hl { font-family: 'Lora', serif; color: var(--ink-soft); font-size: clamp(12px, 1.5vmin, 18px); margin-top: 0.6vmin; }
+
+  /* AGENDA — checklist style */
+  .agenda { list-style: none; padding: 0; margin: 0; }
+  .agenda li { display: grid; grid-template-columns: 1.8em 80px 1fr; gap: 1.2vmin; padding: 1.1vmin 0; border-bottom: 1px dashed var(--line); align-items: center; }
+  .agenda li:last-child { border-bottom: 0; }
+  .agenda .ck { width: 1.4em; height: 1.4em; border: 2px solid var(--ink); border-radius: 4px; }
+  .agenda li.done .ck { background: var(--ink); position: relative; }
+  .agenda li.done .ck::after { content: '✓'; position: absolute; inset: 0; color: var(--paper); display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .agenda .t { font-family: 'Lora', serif; font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: clamp(13px, 1.7vmin, 22px); }
+  .agenda .title { font-family: 'Lora', serif; font-size: clamp(16px, 2.1vmin, 28px); }
+  .agenda .who { font-family: 'Caveat', cursive; font-weight: 600; color: var(--rust); display: block; font-size: clamp(14px, 1.9vmin, 24px); }
+
+  /* QUOTE — torn-paper sticky note */
+  .sticky {
+    background: linear-gradient(180deg, #fff7d4, #f5e4a8);
+    transform: rotate(-1.5deg);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 10px 24px rgba(43,36,24,0.18), 0 2px 4px rgba(43,36,24,0.1);
+    padding: clamp(16px, 2.4vmin, 28px);
+    border-radius: 4px;
+    position: relative;
+  }
+  .sticky::before { content: ''; position: absolute; top: -8px; left: 24px; width: 50px; height: 14px; background: rgba(0,0,0,0.18); border-radius: 1px; transform: rotate(-4deg); }
+  .sticky p { font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(20px, 3vmin, 40px); line-height: 1.25; margin: 0 0 1vmin 0; color: var(--ink); }
+  .sticky cite { font-family: 'Lora', serif; font-style: italic; color: var(--ink-soft); font-size: clamp(13px, 1.7vmin, 22px); }
+
+  /* THIS WEEK — list of dotted lines */
+  .week { padding: 0; margin: 0; list-style: none; columns: 1; }
+  .week li { display: grid; grid-template-columns: 50px 1fr; gap: 1.2vmin; padding: 0.8vmin 0; border-bottom: 1px dotted var(--line); }
+  .week .d { font-family: 'Caveat', cursive; font-weight: 700; color: var(--rust); font-size: clamp(16px, 2.3vmin, 28px); }
+  .week .it { font-family: 'Lora', serif; font-size: clamp(13px, 1.8vmin, 22px); color: var(--ink); }
+  .week li.today { background: rgba(176, 141, 54, 0.15); border-radius: 6px; padding-left: 8px; padding-right: 8px; }
+
+  /* MINI ROW — bday + trash + word */
+  .minis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(12px, 2vmin, 24px); }
+  .mini { background: rgba(255,255,255,0.5); border: 1px solid var(--line); border-radius: 10px; padding: clamp(12px, 1.8vmin, 22px); }
+  .mini .label { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(16px, 2.2vmin, 26px); color: var(--sage); }
+  .mini .v { font-family: 'Lora', serif; font-size: clamp(15px, 2vmin, 26px); margin-top: 0.4vmin; }
+  .mini .s { font-family: 'Lora', serif; font-style: italic; color: var(--ink-soft); font-size: clamp(11px, 1.4vmin, 16px); margin-top: 0.4vmin; }
+
+  /* FOOTER — handwritten dinner question */
+  .footer { background: linear-gradient(180deg, var(--rust), #93472d); color: #fff5e4; padding: clamp(14px, 2.2vmin, 28px) clamp(18px, 3vmin, 36px); border-radius: 12px; display: grid; grid-template-columns: auto 1fr; gap: 1.5vmin; align-items: center; }
+  .footer .label { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(18px, 2.6vmin, 32px); opacity: 0.85; }
+  .footer .q { font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(20px, 2.8vmin, 34px); line-height: 1.3; }
+
+  /* MAIN BODY GRID */
+  .body { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: clamp(14px, 2.2vmin, 28px); min-height: 0; }
+  .middle { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(16px, 2.5vmin, 32px); min-height: 0; }
+
+  @media (min-aspect-ratio: 1/1) {
+    .stage { padding: clamp(22px, 3vmin, 44px); gap: clamp(14px, 2vmin, 24px); }
+    .middle { grid-template-columns: 1.6fr 1fr; }
+    .week { columns: 2; column-gap: 4vmin; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead">
+      <div class="name" id="masthead"></div>
+      <div class="dateline" id="dateline"></div>
+    </header>
+
+    <div class="row">
+      <div class="card today">
+        <h3>Today</h3>
+        <div class="big" id="today-day"></div>
+        <div class="sub" id="today-date"></div>
+      </div>
+      <div class="card">
+        <h3>Outside</h3>
+        <div class="wx">
+          <div class="icon" id="wx-icon"></div>
+          <div>
+            <div class="t" id="wx-temp"></div>
+            <div class="c" id="wx-cond"></div>
+            <div class="hl" id="wx-hl"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="middle">
+        <div class="card">
+          <h3>On the calendar</h3>
+          <ul class="agenda" id="agenda"></ul>
+        </div>
+        <div class="card">
+          <h3>This week</h3>
+          <ul class="week" id="week"></ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="sticky">
+          <p id="quote-text"></p>
+          <cite id="quote-cite"></cite>
+        </div>
+        <div class="minis">
+          <div class="mini">
+            <div class="label">Birthday soon</div>
+            <div class="v" id="bday-who"></div>
+            <div class="s" id="bday-when"></div>
+          </div>
+          <div class="mini">
+            <div class="label">Don't forget</div>
+            <div class="v" id="trash-type"></div>
+            <div class="s" id="trash-when"></div>
+          </div>
+          <div class="mini">
+            <div class="label">Word of the day</div>
+            <div class="v" id="word"></div>
+            <div class="s" id="word-def"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="label">Dinner question</div>
+        <div class="q" id="dinner-q"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="shared/sample-data.js"></script>
+  <script src="shared/icons.js"></script>
+  <script>
+    const S = window.SAMPLE;
+
+    document.getElementById('masthead').textContent = S.household;
+    document.getElementById('dateline').textContent = S.dayStr + ', ' + S.dateStr + ' · ' + S.location;
+
+    document.getElementById('today-day').textContent = S.dayStr;
+    document.getElementById('today-date').textContent = 'the ' + S.dateStr + ' · ' + S.timeStr;
+
+    document.getElementById('wx-icon').innerHTML = window.icon(S.weather.icon).match(/<svg[\s\S]*<\/svg>/)[0];
+    document.getElementById('wx-temp').textContent = S.weather.tempF + '°';
+    document.getElementById('wx-cond').textContent = S.weather.condition;
+    document.getElementById('wx-hl').textContent = 'High ' + S.weather.high + '° · Low ' + S.weather.low + '° · ' + S.weather.precip + '% rain';
+
+    const agendaEl = document.getElementById('agenda');
+    S.agendaToday.forEach((e, i) => {
+      const li = document.createElement('li');
+      if (i === 0) li.classList.add('done');
+      li.innerHTML = `<div class="ck"></div><div class="t">${e.time}</div><div><div class="title">${e.title}</div><span class="who">${e.who}</span></div>`;
+      agendaEl.appendChild(li);
+    });
+
+    const week = document.getElementById('week');
+    S.agendaWeek.forEach(d => {
+      const li = document.createElement('li');
+      if (d.today) li.classList.add('today');
+      li.innerHTML = `<div class="d">${d.day}</div><div class="it">${d.items.join(' · ')}</div>`;
+      week.appendChild(li);
+    });
+
+    document.getElementById('quote-text').textContent = '"' + S.quoteOfNow.text + '"';
+    document.getElementById('quote-cite').textContent = '— ' + S.quoteOfNow.author;
+
+    document.getElementById('bday-who').textContent = S.birthdays[0].who;
+    document.getElementById('bday-when').textContent = S.birthdays[0].date + ' (' + S.birthdays[0].inDays + ' days)';
+
+    document.getElementById('trash-type').textContent = S.trash.type;
+    document.getElementById('trash-when').textContent = S.trash.when;
+
+    document.getElementById('word').textContent = S.wordOfDay.word;
+    document.getElementById('word-def').textContent = S.wordOfDay.def;
+
+    document.getElementById('dinner-q').textContent = S.dinnerQ;
+  </script>
+</body>
+</html>
