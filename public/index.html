@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wallboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#0b0d12" />
+<meta name="referrer" content="no-referrer" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles/wallboard.css" />
+</head>
+<body class="bento-dark">
+  <div id="stage" class="stage">
+    <div id="grid" class="grid" style="grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(10, 1fr);"></div>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+
+  <!-- Inline icon set -->
+  <script src="/scripts/icons.js"></script>
+  <!-- Widget render modules -->
+  <script src="/widgets/datetime.js"></script>
+  <script src="/widgets/weather-now.js"></script>
+  <script src="/widgets/weather-forecast.js"></script>
+  <script src="/widgets/agenda-today.js"></script>
+  <script src="/widgets/agenda-week.js"></script>
+  <script src="/widgets/news.js"></script>
+  <script src="/widgets/quote.js"></script>
+  <script src="/widgets/sports.js"></script>
+  <script src="/widgets/photo.js"></script>
+  <script src="/widgets/reminders.js"></script>
+  <script src="/widgets/moon.js"></script>
+  <script src="/widgets/apod.js"></script>
+  <script src="/widgets/on-this-day.js"></script>
+  <script src="/widgets/word-of-day.js"></script>
+  <script src="/widgets/dinner-question.js"></script>
+  <script src="/widgets/verse.js"></script>
+  <script src="/widgets/air-quality.js"></script>
+  <!-- Main renderer -->
+  <script src="/scripts/wallboard.js"></script>
+</body>
+</html>

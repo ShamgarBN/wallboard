@@ -1,0 +1,20 @@
+{
+  "name": "wallboard",
+  "version": "0.2.0",
+  "description": "A self-hosted family wallboard with a Bento-tile dashboard and a drag-and-drop layout editor.",
+  "license": "MIT",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-ical": "^0.20.1",
+    "rss-parser": "^3.13.0"
+  }
+}

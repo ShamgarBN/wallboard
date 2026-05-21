@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wallboard Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="referrer" content="no-referrer" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▦</span>
+      <span class="name">Wallboard Admin</span>
+      <span class="hh" id="household-badge"></span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="editor">Layout Editor</button>
+      <button class="tab" data-tab="general">General</button>
+      <button class="tab" data-tab="widgets">Widget Settings</button>
+      <button class="tab" data-tab="sources">Sources</button>
+      <button class="tab" data-tab="quotes">Quotes</button>
+    </nav>
+    <div class="actions">
+      <a class="link" href="/" target="_blank">Open Wallboard ↗</a>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ LAYOUT EDITOR ============ -->
+    <section class="pane active" data-pane="editor">
+      <aside class="sidebar">
+        <div class="orient">
+          <button class="orient-btn active" data-orient="portrait">▢ Portrait</button>
+          <button class="orient-btn" data-orient="landscape">▭ Landscape</button>
+        </div>
+        <div class="canvas-meta">
+          <label>Grid columns
+            <input type="number" id="grid-cols" min="2" max="12" value="6" />
+          </label>
+          <label>Grid rows
+            <input type="number" id="grid-rows" min="2" max="14" value="10" />
+          </label>
+        </div>
+        <div class="widget-library">
+          <h3>Add a widget</h3>
+          <div class="lib-list" id="lib-list"></div>
+        </div>
+        <div class="editor-actions">
+          <button class="primary" id="save-layout">Save layout</button>
+          <button class="ghost" id="reset-layout">Reset to defaults</button>
+          <p class="hint" id="save-hint"></p>
+        </div>
+      </aside>
+
+      <div class="canvas-wrap">
+        <div class="canvas-header">
+          <div class="ch-title">Editing <span id="orient-label">portrait</span> layout</div>
+          <div class="ch-hint">Drag tiles to move · drag the corner to resize · click <span class="kbd">×</span> to remove</div>
+        </div>
+        <div class="canvas-shell">
+          <div class="canvas-frame" id="canvas-frame">
+            <div class="canvas-grid" id="canvas-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GENERAL ============ -->
+    <section class="pane" data-pane="general">
+      <div class="form-card">
+        <h2>General Settings</h2>
+
+        <label class="field">
+          <span>Household name</span>
+          <input type="text" id="cfg-household" placeholder="Niemann Family" />
+          <small>Shown on the wallboard header and on this admin page.</small>
+        </label>
+
+        <label class="field">
+          <span>Default orientation</span>
+          <select id="cfg-orientation">
+            <option value="portrait">Portrait (vertical)</option>
+            <option value="landscape">Landscape (horizontal)</option>
+          </select>
+          <small>The wallboard auto-detects orientation from the screen, but this is the fallback.</small>
+        </label>
+
+        <h3>Location <small style="font-weight:400;color:var(--ink-dim);">(used by weather and air quality)</small></h3>
+        <div class="row">
+          <label class="field grow">
+            <span>City label</span>
+            <input type="text" id="cfg-loc-label" placeholder="Nashville, TN" />
+          </label>
+          <label class="field">
+            <span>Latitude</span>
+            <input type="number" step="0.001" id="cfg-lat" />
+          </label>
+          <label class="field">
+            <span>Longitude</span>
+            <input type="number" step="0.001" id="cfg-lon" />
+          </label>
+        </div>
+        <small class="hint">Tip: search your city on Google Maps, right-click the spot, and copy the coordinates.</small>
+
+        <h3>Admin password <small style="font-weight:400;color:var(--ink-dim);">(optional)</small></h3>
+        <label class="field">
+          <span>Set a password to require Basic auth to access /admin</span>
+          <input type="password" id="cfg-admin-pw" placeholder="Leave blank to disable" autocomplete="new-password" />
+        </label>
+
+        <div class="form-actions">
+          <button class="primary" id="save-general">Save general settings</button>
+          <span class="save-msg" id="save-general-msg"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WIDGET SETTINGS ============ -->
+    <section class="pane" data-pane="widgets">
+      <div class="form-card">
+        <h2>Widget Settings</h2>
+        <p class="lead">Per-widget options. Settings here apply to <em>all</em> instances of that widget on the dashboard.</p>
+        <div id="widget-settings-list"></div>
+        <div class="form-actions">
+          <button class="primary" id="save-widget-settings">Save widget settings</button>
+          <span class="save-msg" id="save-widgets-msg"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOURCES ============ -->
+    <section class="pane" data-pane="sources">
+      <div class="form-card">
+        <h2>Calendar</h2>
+        <p class="lead">Paste the public link from an iCloud calendar (or any iCal/webcal URL).</p>
+        <label class="field">
+          <span>iCal / Webcal URL</span>
+          <input type="url" id="src-ics-url" placeholder="webcal://p01-caldav.icloud.com/published/2/MTAwMD..." />
+          <small>In Calendar.app: right-click your calendar → Share Calendar → check "Public Calendar" → copy URL.</small>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <h2>News feeds</h2>
+        <p class="lead">RSS feeds powering the headlines widget. The order doesn't matter — the wallboard round-robins between them.</p>
+        <div id="news-feeds-list"></div>
+        <button class="ghost" id="add-feed">+ Add feed</button>
+      </div>
+
+      <div class="form-card">
+        <h2>Sports teams</h2>
+        <p class="lead">Teams to follow. Uses the ESPN public API — no key required.</p>
+        <div id="sports-teams-list"></div>
+        <button class="ghost" id="add-team">+ Add team</button>
+      </div>
+
+      <div class="form-card">
+        <h2>Birthdays & reminders</h2>
+        <div id="birthdays-list"></div>
+        <button class="ghost" id="add-birthday">+ Add birthday</button>
+        <h3>Trash day</h3>
+        <div class="row">
+          <label class="field grow">
+            <span>Type</span>
+            <input type="text" id="trash-type" placeholder="Recycling" />
+          </label>
+          <label class="field">
+            <span>Weekday</span>
+            <select id="trash-weekday">
+              <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
+              <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Note</span>
+          <input type="text" id="trash-note" placeholder="Bins to the curb by 6am" />
+        </label>
+      </div>
+
+      <div class="form-card">
+        <h2>Dinner conversation questions</h2>
+        <p class="lead">One per line. The wallboard rotates through them, one per day.</p>
+        <textarea id="dinner-questions" rows="8" placeholder="If you could have dinner with one person from history, who would it be?
+What is something kind you saw today?"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary" id="save-sources">Save all sources</button>
+        <span class="save-msg" id="save-sources-msg"></span>
+      </div>
+    </section>
+
+    <!-- ============ QUOTES ============ -->
+    <section class="pane" data-pane="quotes">
+      <div class="form-card">
+        <h2>Quotes</h2>
+        <p class="lead">Edit your quote carousel. Stored as a CSV file at <code>data/quotes.csv</code> — feel free to edit it directly with a spreadsheet if you prefer.</p>
+        <p class="lead">CSV columns: <code>text,author,tags</code>. Wrap text containing commas in double quotes.</p>
+        <textarea id="quotes-csv" rows="20" spellcheck="false"></textarea>
+        <div class="form-actions">
+          <button class="primary" id="save-quotes">Save quotes</button>
+          <span class="save-msg" id="save-quotes-msg"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/admin/editor.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

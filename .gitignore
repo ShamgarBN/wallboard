@@ -4,5 +4,18 @@ node_modules/
 .env
 .env.*
 !.env.example
-config.local.json
+
+# User-generated runtime data (each install populates these from data/defaults/)
+data/config.json
+data/layout.json
+data/photos/
 data/cache/
+
+# But keep the seed quotes CSV and the defaults
+!data/quotes.csv
+!data/defaults/
+
+# Editor cruft
+.vscode/
+.idea/
+*.swp

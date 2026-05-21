@@ -1,0 +1,34 @@
+{
+  "portrait": {
+    "cols": 6,
+    "rows": 10,
+    "tiles": [
+      { "id": "t-datetime",  "widget": "datetime",        "col": 1, "row": 1,  "colspan": 6, "rowspan": 2, "accent": "blue" },
+      { "id": "t-wx-now",    "widget": "weather-now",     "col": 1, "row": 3,  "colspan": 3, "rowspan": 2, "accent": "orange" },
+      { "id": "t-wx-fc",     "widget": "weather-forecast","col": 4, "row": 3,  "colspan": 3, "rowspan": 2, "accent": "blue" },
+      { "id": "t-agenda",    "widget": "agenda-today",    "col": 1, "row": 5,  "colspan": 4, "rowspan": 3, "accent": "blue" },
+      { "id": "t-week",      "widget": "agenda-week",     "col": 5, "row": 5,  "colspan": 2, "rowspan": 3, "accent": "green" },
+      { "id": "t-photo",     "widget": "photo",           "col": 1, "row": 8,  "colspan": 2, "rowspan": 2, "accent": "purple" },
+      { "id": "t-sports",    "widget": "sports",          "col": 3, "row": 8,  "colspan": 2, "rowspan": 2, "accent": "pink" },
+      { "id": "t-reminders", "widget": "reminders",       "col": 5, "row": 8,  "colspan": 2, "rowspan": 1, "accent": "purple" },
+      { "id": "t-quote",     "widget": "quote",           "col": 5, "row": 9,  "colspan": 2, "rowspan": 1, "accent": "yellow" },
+      { "id": "t-news",      "widget": "news",            "col": 1, "row": 10, "colspan": 6, "rowspan": 1, "accent": "pink" }
+    ]
+  },
+  "landscape": {
+    "cols": 8,
+    "rows": 6,
+    "tiles": [
+      { "id": "t-datetime",  "widget": "datetime",        "col": 1, "row": 1, "colspan": 4, "rowspan": 2, "accent": "blue" },
+      { "id": "t-wx-now",    "widget": "weather-now",     "col": 5, "row": 1, "colspan": 2, "rowspan": 2, "accent": "orange" },
+      { "id": "t-wx-fc",     "widget": "weather-forecast","col": 7, "row": 1, "colspan": 2, "rowspan": 2, "accent": "blue" },
+      { "id": "t-agenda",    "widget": "agenda-today",    "col": 1, "row": 3, "colspan": 4, "rowspan": 3, "accent": "blue" },
+      { "id": "t-week",      "widget": "agenda-week",     "col": 5, "row": 3, "colspan": 2, "rowspan": 3, "accent": "green" },
+      { "id": "t-photo",     "widget": "photo",           "col": 7, "row": 3, "colspan": 2, "rowspan": 2, "accent": "purple" },
+      { "id": "t-sports",    "widget": "sports",          "col": 7, "row": 5, "colspan": 2, "rowspan": 1, "accent": "pink" },
+      { "id": "t-reminders", "widget": "reminders",       "col": 1, "row": 6, "colspan": 2, "rowspan": 1, "accent": "purple" },
+      { "id": "t-quote",     "widget": "quote",           "col": 3, "row": 6, "colspan": 3, "rowspan": 1, "accent": "yellow" },
+      { "id": "t-news",      "widget": "news",            "col": 6, "row": 6, "colspan": 3, "rowspan": 1, "accent": "pink" }
+    ]
+  }
+}

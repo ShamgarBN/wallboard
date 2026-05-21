@@ -1,0 +1,57 @@
+{
+  "household": "Niemann Family",
+  "orientation": "portrait",
+  "theme": "bento-dark",
+  "location": {
+    "label": "Nashville, TN",
+    "lat": 36.1627,
+    "lon": -86.7816,
+    "timezone": "America/Chicago"
+  },
+  "schedule": {
+    "active": ["06:00-10:00", "16:00-21:30"],
+    "off":    ["23:00-06:00"]
+  },
+  "widgets": {
+    "weather":   { "units": "F", "refreshSec": 600 },
+    "calendar":  { "icsUrl": "", "lookaheadDays": 7, "refreshSec": 900 },
+    "news":      { "feeds": [
+      { "name": "NYT",   "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml" },
+      { "name": "BBC",   "url": "http://feeds.bbci.co.uk/news/world/rss.xml" },
+      { "name": "NPR",   "url": "https://feeds.npr.org/1001/rss.xml" },
+      { "name": "Guardian", "url": "https://www.theguardian.com/world/rss" },
+      { "name": "HN",    "url": "https://hnrss.org/frontpage" },
+      { "name": "ESPN",  "url": "https://www.espn.com/espn/rss/news" }
+    ], "refreshSec": 1800, "maxItems": 6 },
+    "sports": {
+      "teams": [
+        { "league": "mlb",            "name": "Atlanta Braves",      "abbr": "ATL" },
+        { "league": "nfl",            "name": "Carolina Panthers",   "abbr": "CAR" },
+        { "league": "college-football","name": "Georgia Bulldogs",   "abbr": "UGA" },
+        { "league": "nhl",            "name": "Carolina Hurricanes", "abbr": "CAR" }
+      ],
+      "refreshSec": 600
+    },
+    "quotes": { "rotateSec": 60, "source": "csv" },
+    "photos": { "source": "local", "folder": "photos", "rotateSec": 30 },
+    "birthdays": [
+      { "who": "Mom",      "month": 5,  "day": 31 },
+      { "who": "Avery",    "month": 6,  "day": 14 },
+      { "who": "Grandma",  "month": 7,  "day": 1  }
+    ],
+    "trash": { "type": "Recycling", "weekday": 5, "note": "Bins to the curb by 6am" },
+    "dinnerQuestions": [
+      "If you could have dinner with one person from history, who would it be?",
+      "What is something kind you saw today?",
+      "What is one thing you learned this week that surprised you?",
+      "If you could change one rule in the house, what would it be?",
+      "What is your favorite memory from the past year?"
+    ],
+    "verse": { "translation": "WEB", "plan": "yearly" }
+  },
+  "admin": {
+    "enabled": true,
+    "password": ""
+  },
+  "version": "0.2.0"
+}
