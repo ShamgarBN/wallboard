@@ -191,8 +191,7 @@ A plain text editor over your `data/quotes.csv` file. Format: `text,author,tags`
 | Widget | What it does | Data source |
 |--------|--------------|-------------|
 | **Date & Time** | Big clock with day and date. 12/24h selectable. | Local |
-| **Weather (Now)** | Current temp, condition, high/low, feels-like. | Open-Meteo (free, no key) |
-| **Weather Forecast** | 7-day forecast with hi/lo + icons. | Open-Meteo |
+| **Weather** | Current conditions plus a 3/5/7-day forecast with hi/lo + icons. | Open-Meteo (free, no key) |
 | **Today's Agenda** | Today's events from your iCal/iCloud calendar. | Public iCal URL |
 | **This Week** | Next 7 days, grouped by day. | Same iCal URL |
 | **News Headlines** | Round-robin headlines from your RSS feeds. | Any RSS |
@@ -375,8 +374,7 @@ wallboard/
 │   └── widgets/              # Server-side widget data fetchers
 │       ├── registry.js       # Widget registry
 │       ├── datetime.js
-│       ├── weather-now.js
-│       ├── weather-forecast.js
+│       ├── weather.js
 │       ├── agenda-today.js
 │       ├── agenda-week.js
 │       ├── news.js

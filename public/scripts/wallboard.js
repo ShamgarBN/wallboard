@@ -10,8 +10,7 @@
   // Per-widget refresh hints (seconds). Overridable via config; this is the floor.
   const WIDGET_INTERVAL = {
     datetime: 1,            // animated locally, no fetch needed
-    'weather-now': 600,
-    'weather-forecast': 600,
+    weather: 600,
     'agenda-today': 600,
     'agenda-week': 900,
     news: 1800,

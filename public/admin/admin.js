@@ -308,8 +308,7 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
   function camelKey(id) {
-    // weather-now -> weatherNow? No, keep as-is for our config schema.
-    // For now, the config uses widget id prefix (e.g. 'weather') not the kebab id.
+    // The config uses a widget id prefix (e.g. 'weather') not the kebab id.
     // Map widget id -> config key.
     if (id.startsWith('weather')) return 'weather';
     if (id.startsWith('agenda')) return 'calendar';
