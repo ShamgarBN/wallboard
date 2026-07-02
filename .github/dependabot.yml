@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Security patches arrive as ready-to-merge PRs; regular version bumps are
+  # grouped weekly so the inbox stays quiet.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -133,6 +133,16 @@ If you're running this on a Raspberry Pi (or any other machine on your home netw
 
 After reboot the Pi should boot straight into the wallboard, full-screen.
 
+**(Recommended) Reduce SD-card wear** — a kiosk that runs 24/7 will eventually kill its SD card with log writes. Keep the system journal in RAM:
+
+```bash
+sudo mkdir -p /etc/systemd/journald.conf.d
+printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=32M\n' | sudo tee /etc/systemd/journald.conf.d/volatile.conf
+sudo systemctl restart systemd-journald
+```
+
+Logs won't survive a reboot, but for a wallboard that's the right trade. ([log2ram](https://github.com/azlux/log2ram) is the fancier alternative if you want persistence.)
+
 **Mounting the monitor:**
 
 - Pull the monitor's bezel and stand off (most pop or unscrew). Just the bare panel inside a shadowbox frame looks dramatically more premium than the original monitor.
@@ -424,7 +434,8 @@ This is a home-LAN tool, but it follows defensive defaults:
 - HTTP-only Basic auth on `/admin` if you set a password (optional, off by default).
 - Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy headers set on every response.
 - Cache-Control: no-store, so admin tokens don't leak through caches.
-- Photo serving uses `path.basename()` and rejects directory-traversal attempts.
+- Photo serving uses `path.basename()` and rejects directory-traversal attempts, and the configurable photos folder is clamped to stay inside `data/`.
+- All outbound API/calendar fetches have a 10-second timeout, and widgets serve their last good data when an upstream source is down.
 - The API never reflects the admin password; it's only ever set, never read back to the browser.
 - All third-party data (RSS, ESPN, weather) is treated as untrusted and rendered with HTML escaping.
 
