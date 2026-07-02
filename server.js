@@ -48,7 +48,9 @@ function adminAuth(req, res, next) {
     return res.status(401).send('Authentication required.');
   }
   const decoded = Buffer.from(hdr.slice(6), 'base64').toString('utf8');
-  const [_, given] = decoded.split(':');
+  // Everything after the first colon is the password (passwords may contain ':').
+  const sep = decoded.indexOf(':');
+  const given = sep >= 0 ? decoded.slice(sep + 1) : '';
   const a = crypto.createHash('sha256').update(pw).digest();
   const b = crypto.createHash('sha256').update(given || '').digest();
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
