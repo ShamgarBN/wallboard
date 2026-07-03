@@ -97,6 +97,9 @@ img, svg { display: block; max-width: 100%; }
 .wx-now .t { font-weight: 300; font-size: clamp(18px, 34cqh, 100px); line-height: 1; letter-spacing: -0.02em; }
 .wx-now .c { font-size: clamp(9px, 9cqh, 22px); color: var(--ink-soft); margin-top: 0.4cqh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wx-now .hl { font-size: clamp(8px, 8cqh, 17px); color: var(--ink-dim); margin-top: 0.4cqh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wx-now .sun { font-size: clamp(8px, 8cqh, 16px); color: var(--ink-dim); margin-top: 0.6cqh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Sunrise/sunset only when the tile has room for it */
+@container tile (max-height: 140px) { .wx-now .sun { display: none; } }
 
 .fc { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1cqw; height: 100%; align-items: end; flex: 1; }
 .fc .d { display: flex; flex-direction: column; align-items: center; gap: 1cqh; min-width: 0; }
@@ -207,6 +210,21 @@ img, svg { display: block; max-width: 100%; }
 .verse { display: flex; flex-direction: column; gap: 0.8cqh; height: 100%; justify-content: center; overflow: hidden; }
 .verse .text { font-size: clamp(10px, 12cqh, 17px); font-style: italic; line-height: 1.35; color: var(--ink); max-height: 6em; overflow: hidden; }
 .verse .ref { font-size: clamp(9px, 10cqh, 14px); color: var(--accent-green); font-weight: 600; letter-spacing: 0.05em; }
+
+.countdown { display: flex; flex-direction: column; gap: 1cqh; height: 100%; justify-content: center; overflow: hidden; }
+.cd-main { display: flex; align-items: center; gap: 3cqw; min-height: 0; }
+.cd-num { font-weight: 300; font-size: clamp(22px, min(48cqh, 22cqw), 110px); line-height: 1; letter-spacing: -0.03em; color: var(--accent-orange); font-variant-numeric: tabular-nums; }
+.cd-meta { min-width: 0; }
+.cd-meta .cd-lab { font-size: clamp(11px, 14cqh, 24px); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-meta .cd-sub { font-size: clamp(9px, 9cqh, 15px); color: var(--ink-dim); }
+.cd-row { display: flex; justify-content: space-between; gap: 1cqw; font-size: clamp(9px, 10cqh, 14px); color: var(--ink-soft); }
+.cd-row .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-row .d { color: var(--accent-orange); font-weight: 600; flex-shrink: 0; }
+
+.msgboard { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 1cqh; overflow: hidden; }
+.msgboard .mb-text { font-size: clamp(12px, min(20cqh, 5.5cqw), 34px); line-height: 1.25; font-weight: 500; }
+.msgboard .mb-from { font-size: clamp(9px, 10cqh, 16px); color: var(--ink-dim); text-align: right; }
+.msgboard.placeholder .mb-text { color: var(--ink-dim); font-weight: 400; font-style: italic; }
 
 .aqi { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; align-items: baseline; height: 100%; overflow: hidden; }
 .aqi .box .v { font-size: clamp(13px, 26cqh, 32px); font-weight: 600; }

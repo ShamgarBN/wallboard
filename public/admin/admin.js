@@ -313,6 +313,7 @@
     if (id.startsWith('weather')) return 'weather';
     if (id.startsWith('agenda')) return 'calendar';
     if (id === 'on-this-day') return 'photos';
+    if (id === 'photo') return 'photos';
     if (id === 'word-of-day') return 'wordOfDay';
     if (id === 'dinner-question') return 'dinnerQuestions';
     if (id === 'air-quality') return 'weather';

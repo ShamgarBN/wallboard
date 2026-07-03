@@ -25,6 +25,8 @@
     'dinner-question': 3600,
     verse: 6 * 3600,
     'air-quality': 3600,
+    countdown: 3600,
+    message: 60,          // notes should show up fast after being set
   };
 
   let state = null;
