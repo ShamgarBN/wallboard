@@ -33,6 +33,8 @@
     tabs.forEach(t => t.addEventListener('click', () => {
       tabs.forEach(x => x.classList.toggle('active', x === t));
       panes.forEach(p => p.classList.toggle('active', p.dataset.pane === t.dataset.tab));
+      // On phones the tab strip scrolls; keep the active tab visible.
+      t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     }));
   }
 

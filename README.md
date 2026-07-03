@@ -363,7 +363,7 @@ The widget round-robins by recency. If a feed isn't returning items, check serve
 Add teams in admin → Sources → Sports teams. The abbreviation matters — ESPN matches by abbreviation first.
 
 **"Tile won't drag on touchscreen."**
-Use a mouse for now — touch support for the editor is a known gap (it's on the list).
+Touch dragging and corner-resizing are supported (the admin is designed for phones). If a tile won't drag, make sure you're touching the tile itself — dragging from the empty grid scrolls the page. Adding widgets on touch is tap-to-add from the library list.
 
 **"How do I reset everything?"**
 Delete `data/config.json` and `data/layout.json` and restart. The defaults from `data/defaults/` repopulate.
