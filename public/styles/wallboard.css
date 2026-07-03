@@ -211,6 +211,36 @@ img, svg { display: block; max-width: 100%; }
 .verse .text { font-size: clamp(10px, 12cqh, 17px); font-style: italic; line-height: 1.35; color: var(--ink); max-height: 6em; overflow: hidden; }
 .verse .ref { font-size: clamp(9px, 10cqh, 14px); color: var(--accent-green); font-weight: 600; letter-spacing: 0.05em; }
 
+/* Month calendar */
+.calm { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; }
+.calm-head { display: flex; align-items: baseline; gap: 1cqw; margin-bottom: 0.8cqh; }
+.calm-month { font-size: clamp(12px, 4.5cqh, 26px); font-weight: 600; }
+.calm-demo { margin-left: auto; font-size: clamp(8px, 2cqh, 12px); color: var(--ink-dim); }
+.calm-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.6cqw; margin-bottom: 0.4cqh; }
+.calm-dow span { font-size: clamp(7px, 2cqh, 12px); letter-spacing: 0.12em; color: var(--ink-dim); text-align: center; }
+.calm-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(6, 1fr); gap: 0.6cqw; flex: 1; min-height: 0; }
+.calm-day { border: 1px solid rgba(255,255,255,0.05); border-radius: 6px; padding: 0.5cqh 0.5cqw; display: flex; flex-direction: column; gap: 0.3cqh; min-height: 0; min-width: 0; overflow: hidden; background: rgba(255,255,255,0.015); }
+.calm-day.out { opacity: 0.35; }
+.calm-day.today { border-color: var(--accent-blue); background: rgba(106,176,255,0.10); }
+.calm-day.today .num { color: var(--accent-blue); font-weight: 700; }
+.calm-day .num { font-size: clamp(8px, 2.6cqh, 15px); color: var(--ink-soft); line-height: 1; }
+.calm-day .ev { font-size: clamp(7px, 2.1cqh, 12px); line-height: 1.25; border-radius: 3px; padding: 0.1cqh 0.4cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); background: rgba(255,255,255,0.06); border-left: 2px solid var(--ink-dim); }
+.calm-day .ev i { font-style: normal; color: var(--ink-dim); margin-right: 0.4em; }
+.calm-day .ev.c0 { border-left-color: var(--accent-blue); }
+.calm-day .ev.c1 { border-left-color: var(--accent-green); }
+.calm-day .ev.c2 { border-left-color: var(--accent-pink); }
+.calm-day .ev.c3 { border-left-color: var(--accent-orange); }
+.calm-day .ev.c4 { border-left-color: var(--accent-purple); }
+.calm-day .ev.c5 { border-left-color: var(--accent-yellow); }
+.calm-day .ev.allday { background: rgba(106,176,255,0.14); }
+.calm-day .more { font-size: clamp(7px, 1.8cqh, 11px); color: var(--ink-dim); }
+
+/* This day in history */
+.hist { display: flex; flex-direction: column; gap: 0.8cqh; height: 100%; overflow: hidden; }
+.hist .row { display: flex; gap: 1.5cqw; align-items: baseline; min-width: 0; }
+.hist .yr { color: var(--accent-blue); font-weight: 700; font-size: clamp(9px, 11cqh, 15px); flex-shrink: 0; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.hist .tx { font-size: clamp(9px, 11cqh, 15px); color: var(--ink-soft); line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
 .countdown { display: flex; flex-direction: column; gap: 1cqh; height: 100%; justify-content: center; overflow: hidden; }
 .cd-main { display: flex; align-items: center; gap: 3cqw; min-height: 0; }
 .cd-num { font-weight: 300; font-size: clamp(22px, min(48cqh, 22cqw), 110px); line-height: 1; letter-spacing: -0.03em; color: var(--accent-orange); font-variant-numeric: tabular-nums; }

@@ -27,6 +27,8 @@
     'air-quality': 3600,
     countdown: 3600,
     message: 60,          // notes should show up fast after being set
+    'calendar-month': 900,
+    history: 6 * 3600,
   };
 
   let state = null;
