@@ -12,6 +12,9 @@
                     '<div class="t">' + data.tempF + '\u00B0</div>' +
                     '<div class="c">' + (data.condition || '') + (loc ? ' \u00B7 ' + loc : '') + '</div>' +
                     '<div class="hl">H ' + data.high + '\u00B0 \u00B7 L ' + data.low + '\u00B0 \u00B7 feels ' + data.feelsLikeF + '\u00B0</div>' +
+                    (data.sunrise && data.sunset
+                      ? '<div class="sun">\u2191 ' + data.sunrise + ' \u00B7 \u2193 ' + data.sunset + '</div>'
+                      : '') +
                   '</div>' +
                 '</div>';
       if (data.days && data.days.length) {

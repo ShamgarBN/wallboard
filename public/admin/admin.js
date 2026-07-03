@@ -33,6 +33,8 @@
     tabs.forEach(t => t.addEventListener('click', () => {
       tabs.forEach(x => x.classList.toggle('active', x === t));
       panes.forEach(p => p.classList.toggle('active', p.dataset.pane === t.dataset.tab));
+      // On phones the tab strip scrolls; keep the active tab visible.
+      t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     }));
   }
 
@@ -97,7 +99,41 @@
 
   // ----- Sources tab -----
   function initSources() {
-    document.getElementById('src-ics-url').value = ((config.widgets || {}).calendar || {}).icsUrl || '';
+    // Calendars: list of {name, url}. Older configs had a single icsUrl —
+    // migrate it into the list on first render.
+    config.widgets = config.widgets || {};
+    config.widgets.calendar = config.widgets.calendar || {};
+    if (!Array.isArray(config.widgets.calendar.calendars)) {
+      config.widgets.calendar.calendars =
+        config.widgets.calendar.icsUrl ? [{ name: 'Family', url: config.widgets.calendar.icsUrl }] : [];
+    }
+    const calList = document.getElementById('cal-list');
+    function renderCals() {
+      const cals = config.widgets.calendar.calendars;
+      calList.innerHTML = '';
+      cals.forEach((c, i) => {
+        const row = document.createElement('div');
+        row.className = 'feed-row';
+        row.innerHTML = '<input value="' + esc(c.name) + '" placeholder="Name (e.g. Avery)" data-i="' + i + '" data-k="name"/>' +
+                        '<input value="' + esc(c.url) + '" placeholder="webcal://p01-caldav.icloud.com/published/..." data-i="' + i + '" data-k="url"/>' +
+                        '<button class="remove-btn" data-rm="' + i + '">Remove</button>';
+        calList.appendChild(row);
+      });
+      calList.querySelectorAll('input').forEach(inp => inp.addEventListener('change', e => {
+        const i = +e.target.dataset.i, k = e.target.dataset.k;
+        config.widgets.calendar.calendars[i][k] = e.target.value.trim();
+      }));
+      calList.querySelectorAll('[data-rm]').forEach(btn => btn.addEventListener('click', e => {
+        const i = +e.target.dataset.rm;
+        config.widgets.calendar.calendars.splice(i, 1);
+        renderCals();
+      }));
+    }
+    renderCals();
+    document.getElementById('add-cal').addEventListener('click', () => {
+      config.widgets.calendar.calendars.push({ name: '', url: '' });
+      renderCals();
+    });
 
     const newsList = document.getElementById('news-feeds-list');
     function renderFeeds() {
@@ -217,7 +253,13 @@
 
     document.getElementById('save-sources').addEventListener('click', async () => {
       config.widgets = config.widgets || {};
-      config.widgets.calendar = Object.assign({}, config.widgets.calendar || {}, { icsUrl: document.getElementById('src-ics-url').value.trim() });
+      const cals = (config.widgets.calendar.calendars || []).filter(c => c.url);
+      // Keep the legacy single-URL field mirrored to the first calendar so
+      // an older server build still works after a config round-trip.
+      config.widgets.calendar = Object.assign({}, config.widgets.calendar, {
+        calendars: cals,
+        icsUrl: cals.length ? cals[0].url : '',
+      });
       config.widgets.trash = {
         type: document.getElementById('trash-type').value.trim(),
         weekday: parseInt(document.getElementById('trash-weekday').value, 10),
@@ -313,6 +355,7 @@
     if (id.startsWith('weather')) return 'weather';
     if (id.startsWith('agenda')) return 'calendar';
     if (id === 'on-this-day') return 'photos';
+    if (id === 'photo') return 'photos';
     if (id === 'word-of-day') return 'wordOfDay';
     if (id === 'dinner-question') return 'dinnerQuestions';
     if (id === 'air-quality') return 'weather';

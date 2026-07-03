@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Smoke test — server boots and serves the API
+        run: |
+          npm start &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:3000/api/state > /dev/null && break
+            sleep 0.5
+          done
+          curl -fs http://localhost:3000/api/state | grep -q widgetCatalog
+          curl -fs http://localhost:3000/ | grep -qi html
+          kill $SERVER_PID

@@ -136,13 +136,11 @@
     <!-- ============ SOURCES ============ -->
     <section class="pane" data-pane="sources">
       <div class="form-card">
-        <h2>Calendar</h2>
-        <p class="lead">Paste the public link from an iCloud calendar (or any iCal/webcal URL).</p>
-        <label class="field">
-          <span>iCal / Webcal URL</span>
-          <input type="url" id="src-ics-url" placeholder="webcal://p01-caldav.icloud.com/published/2/MTAwMD..." />
-          <small>In Calendar.app: right-click your calendar → Share Calendar → check "Public Calendar" → copy URL.</small>
-        </label>
+        <h2>Calendars</h2>
+        <p class="lead">Add one iCloud/iCal public URL per calendar (family, each kid, work). All calendar widgets merge them, color-coded by calendar.</p>
+        <div id="cal-list"></div>
+        <button class="ghost" id="add-cal">+ Add calendar</button>
+        <small>In Calendar.app: right-click a calendar → Share Calendar → check "Public Calendar" → copy the webcal:// URL.</small>
       </div>
 
       <div class="form-card">
